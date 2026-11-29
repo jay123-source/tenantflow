@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Sign in and create a private workspace",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "hosted authentication",
+      "protected workspace setup",
+      "POST /api/orgs",
+      "tenant dashboard persistence after reload"
+    ],
+    "description": "Verifies a signed-in owner can create a workspace and return to its saved dashboard.",
+    "steps": [
+      "Open TenantFlow while signed out and verify workspace data is not shown",
+      "Sign in, create a workspace named 'Sunday Market' using NGN, and open its overview",
+      "Refresh the browser"
+    ],
+    "expected": "Sunday Market opens on its overview after refresh, with the signed-in user's Owner role and its own empty invoice and customer lists."
+  },
+  {
+    "name": "Create a customer and invoice, then update its payment state",
+    "viewport": "desktop",
+    "covers": [
+      "POST /api/orgs/:orgId/customers",
+      "POST /api/orgs/:orgId/invoices",
+      "PUT /api/orgs/:orgId/invoices/:invoiceId",
+      "plan invoice entitlement",
+      "durable reminder job creation",
+      "dashboard revenue and outstanding totals"
+    ],
+    "description": "Verifies invoice and customer records are persisted, quota-aware, and reflected in dashboard totals.",
+    "steps": [
+      "Create customer 'Oluchi Studio' with email 'hello@oluchistudio.com'",
+      "Create an NGN invoice for 250000 for Oluchi Studio, due December 31, 2030",
+      "Mark the invoice paid, refresh the page, and open the Overview"
+    ],
+    "expected": "The invoice remains listed as Paid after refresh, the paid revenue total is ₦250,000, and the creation feedback confirms the due-date check was queued."
+  },
+  {
+    "name": "Keep records separate when switching workspaces",
+    "viewport": "desktop",
+    "covers": [
+      "GET /api/session user workspace index",
+      "GET /api/orgs/:orgId membership boundary",
+      "workspace-specific customer and invoice tables",
+      "active workspace selection"
+    ],
+    "description": "Verifies one account can switch businesses without carrying customer or invoice data across tenants.",
+    "steps": [
+      "In Sunday Market, add a customer named 'Tenant One Customer'",
+      "Create a second workspace named 'Paper Moon Studio'",
+      "Open Workspace details and save the name as 'Paper Moon Studio'",
+      "Verify the new workspace has no customers, then switch back to Sunday Market"
+    ],
+    "expected": "Paper Moon Studio starts with an empty customer list; Tenant One Customer appears only after returning to Sunday Market."
+  },
+  {
+    "name": "Invite a member and keep plan controls owner-only",
+    "viewport": "desktop",
+    "covers": [
+      "GET /api/orgs/:orgId/team",
+      "POST /api/orgs/:orgId/team/invites",
+      "POST /api/invites/:inviteId/accept email and role validation",
+      "DELETE /api/orgs/:orgId/team/:userId owner authorization",
+      "PUT /api/orgs/:orgId billing and workspace owner authorization",
+      "workspace role boundary and invitation flow"
+    ],
+    "description": "Verifies an owner can invite a teammate and the invited Member receives workspace access without billing controls.",
+    "steps": [
+      "Actor A, the workspace owner, invites 'member@paper-moon.test' with Member access and shares the join link",
+      "Actor B signs in with 'member@paper-moon.test', opens the shared link, and verifies the invited workspace appears",
+      "As Actor B, open People and Plan & billing; verify the team role is Member and plan changes are unavailable",
+      "Actor A signs back in, removes Actor B from People, and Actor B can no longer open that workspace"
+    ],
+    "expected": "Actor B joins only the invited workspace as Member, cannot change its subscription plan, and loses access after Actor A removes them."
+  },
+  {
+    "name": "Change plan without exceeding the current workspace limits",
+    "viewport": "mobile",
+    "covers": [
+      "GET /api/orgs/:orgId/billing plan state",
+      "PUT /api/orgs/:orgId/billing owner entitlement",
+      "invoice and seat limit guardrails",
+      "mobile plan selection and persistence"
+    ],
+    "description": "Verifies the plan screen updates server-backed subscription state on mobile and preserves the choice after reload.",
+    "steps": [
+      "Sign in as a workspace owner and open Plan & billing on a mobile viewport",
+      "Choose the Studio plan",
+      "Refresh the page and return to Plan & billing"
+    ],
+    "expected": "Studio is marked as the current plan after refresh, with its invoice and seat allowances shown and a notice that demo billing did not collect a payment."
+  }
+]
