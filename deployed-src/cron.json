@@ -1,0 +1,9 @@
+[
+  {
+    "name": "daily-invoice-reminders",
+    "cron": "30 8 * * *",
+    "handler": "reminderSweepHandler",
+    "timezone": "Africa/Lagos",
+    "payload": {}
+  }
+]

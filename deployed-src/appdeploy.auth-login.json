@@ -1,0 +1,13 @@
+{
+  "headline": "Good work deserves a good flow.",
+  "subtitle": "Sign in to your TenantFlow workspace.",
+  "style": {
+    "mode": "light",
+    "accentColor": "#e9634b",
+    "backgroundColor": "#faf6f0",
+    "panelColor": "#fffefa",
+    "textColor": "#2d2837",
+    "fontFamily": "DM Sans, sans-serif",
+    "borderRadius": 8
+  }
+}
