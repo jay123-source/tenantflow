@@ -2,7 +2,7 @@
 
 TenantFlow is a small-business invoicing workspace concept, presented as an interactive browser demo and a reviewable full-stack SaaS starter.
 
-**Live preview:** [Open TenantFlow](https://jay123-source.github.io/jayy.github.io/tenantflow/)
+**Live preview:** [Open TenantFlow](https://jay123-source.github.io/tenantflow/)
 
 ## Browser demo
 
